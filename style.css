@@ -1,0 +1,287 @@
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+.search{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    width:max-content;
+    display: flex;
+    align-items: center;
+    padding: 14px;
+    border-radius: 28px;
+    background: #f6f6f6;
+    transition: box-shadow 0.25s;
+
+}
+.search:focus-within{
+    box-shadow: 0 0 2px rgba(0, 0, 0, 0.75);
+
+}
+.searchinput{
+    font-size: 16px;
+    color: #333333;
+    margin-left: 14px;
+    outline: none;
+    border: none;
+    background: transparent;
+    width: 300px;
+}
+.searchinput::placeholder,
+.searchicon{
+    color: rgba(0, 0, 0.25);
+}
+.statbox{
+position:absolute;
+top: 150px;
+left: 250px;
+
+width: 400px;
+height: 400px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.mainnews{
+position:absolute;
+top: 90px;
+left: 180px;
+
+width: 700px;
+height: 800px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.article1{
+position:absolute;
+top: 90px;
+left: 900px;
+
+width: 350px;
+height: 150px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.article2{
+position:absolute;
+top: 390px;
+left: 900px;
+
+width: 350px;
+height: 150px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.article3{
+position:absolute;
+top: 690px;
+left: 900px;
+
+width: 350px;
+height: 150px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.statbox2{
+position:absolute;
+top: 750px;
+left: 250px;
+
+width: 400px;
+height: 400px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.statbox3{
+position:absolute;
+top: 150px;
+left: 750px;
+
+width: 400px;
+height: 400px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.statbox4{
+position:absolute;
+top: 750px;
+left: 750px;
+
+width: 400px;
+height: 400px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+h1{
+    text-align: center;
+    background-color: hsl(0, 0%, 25%);
+    color: white;
+    padding: 15px;
+    margin-top: 0;
+}
+.navbar ul{
+    list-style-type: none;
+   
+    padding: 0px;
+    margin: 0px;
+}
+.navbar a{
+    color: white;
+    text-decoration: none;
+    padding: 15px;
+    display: block;
+    
+}
+.navbar a:hover{
+    background-color: hsl(240, 100%, 60%)
+}
+.navbar{
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    width: 150px;
+     background-color:hsl(0, 0%, 25%);
+    bottom: 0;
+    margin: 0px;
+    padding: 0px;
+    overflow-y: auto;
+}
+main {
+    margin-left: 220px;
+    padding: 20px;
+}
+body {
+    background-color: hsl(0, 0%, 40%)
+}
+.game1{
+position:absolute;
+top: 190px;
+left: 200px;
+
+width: 350px;
+height: 150px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.game2{
+position:absolute;
+top: 450px;
+left: 200px;
+
+width: 350px;
+height: 150px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.game3{
+position:absolute;
+top: 690px;
+left: 200px;
+
+width: 350px;
+height: 150px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.mvp1{
+position:absolute;
+top: 690px;
+left: 600px;
+
+width: 350px;
+height: 150px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.mvp2{
+position:absolute;
+top: 450px;
+left: 600px;
+
+width: 350px;
+height: 150px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
+.mvp3{
+position:absolute;
+top: 190px;
+left: 600px;
+
+width: 350px;
+height: 150px;
+
+background-color: hsl(0, 0%, 25%);
+border: 2px black;
+border-radius: 10px;
+padding: 15px;
+box-sizing: border-box;
+color:white;
+}
