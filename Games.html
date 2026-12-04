@@ -78,11 +78,13 @@ function loadGames() {
 
                 gameBox.innerHTML = `
                     <div class="game-team">
+                        <img src="${game.away_logo}" alt="${game.away_team} logo">
                         <span>${game.away_team}</span>
                         <strong>${awayScore}</strong>
                     </div>
 
                     <div class="game-team">
+                        <img src="${game.home_logo}" alt="${game.home_team} logo">
                         <span>${game.home_team}</span>
                         <strong>${homeScore}</strong>
                     </div>

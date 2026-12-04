@@ -369,19 +369,35 @@ color:white;
 
 .game-team {
     display: flex;
-    justify-content: space-between;
     align-items: center;
     padding: 12px;
     font-size: 18px;
 }
 
-.game-team strong {
-    font-size: 20px;
-}
-
 .game-status {
+    display: block;
+    width: 100%;
     text-align: center;
     color: #aaa;
     margin-top: 10px;
     font-size: 14px;
+
+    position: relative;
+    left: 25px;
+}
+.game-team img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-right: 12px;
+}
+.game-team span {
+    flex: 1;
+    text-align: center;
+}
+
+.game-team strong {
+    width: 40px;
+    text-align: right;
+    font-size: 20px;
 }

@@ -85,6 +85,8 @@ def games():
                 "away_team": team_names.get(away_team_id, "Unknown"),
                 "home_score": home_score,
                 "away_score": away_score,
+                "home_logo": f"https://cdn.nba.com/logos/nba/{home_team_id}/global/L/logo.svg",
+                "away_logo": f"https://cdn.nba.com/logos/nba/{away_team_id}/global/L/logo.svg",
                 "status": game["GAME_STATUS_TEXT"]
             })
 
