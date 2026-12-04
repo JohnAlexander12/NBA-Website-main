@@ -24,35 +24,88 @@
     <li><a href="Games.html">Games</a></li>
 </ul>
     </nav>
-    <div class="game1">
-        <h2>Game</h2>
-        <p>the score of a game will go here .</p>
 
-    </div>
-    <div class="game2">
-        <h2>Game</h2>
-        <p>the score of a game will go here .</p>
+<div class="games-container"> <!-- calendar which will display all games on that day-->
 
-    </div>
-    <div class="game3">
-        <h2>Game</h2>
-        <p>the score of a game will go here .</p>
+    <h2>NBA Games</h2>
 
-    </div>
-    <div class="mvp1">
-        <h2>Game Leaders</h2>
-        <p>the stats of the mvps of each team will be here .</p>
+    <label for="gameDate">Select a date:</label>
 
-    </div>
-    <div class="mvp2">
-        <h2>Game Leaders</h2>
-        <p>the stats of the mvps of each team will be here .</p>
+    <input type="date" id="gameDate">
 
+    <div id="gamesList">
+        Select a date to view NBA games.
     </div>
-    <div class="mvp3">
-        <h2>Game Leader</h2>
-        <p>the stats of the mvps of each team will be here .</p>
 
-    </div>
+</div>
+
+
+<script>
+
+const gameDate = document.getElementById("gameDate");
+const gamesList = document.getElementById("gamesList");
+
+// Set today's date
+const today = new Date();
+gameDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+
+function loadGames() {
+    const selectedDate = gameDate.value;
+
+    gamesList.textContent = "Loading games...";
+
+    fetch(`http://127.0.0.1:5000/api/games?date=${selectedDate}`)
+        .then(response => response.json())
+        .then(games => {
+            gamesList.innerHTML = "";
+
+            if (games.error) {
+                gamesList.textContent = games.error;
+                return;
+            }
+
+            if (games.length === 0) {
+                gamesList.textContent = "No games scheduled for this date.";
+                return;
+            }
+
+            games.forEach(game => {
+                const gameBox = document.createElement("div");
+                gameBox.className = "game-box";
+
+                const homeScore = game.home_score ?? "-";
+                const awayScore = game.away_score ?? "-";
+
+                gameBox.innerHTML = `
+                    <div class="game-team">
+                        <span>${game.away_team}</span>
+                        <strong>${awayScore}</strong>
+                    </div>
+
+                    <div class="game-team">
+                        <span>${game.home_team}</span>
+                        <strong>${homeScore}</strong>
+                    </div>
+
+                    <p class="game-status">${game.status}</p>
+                `;
+
+                gamesList.appendChild(gameBox);
+            });
+        })
+        .catch(error => {
+            gamesList.textContent = "Unable to load games.";
+            console.error(error);
+        });
+}
+
+gameDate.addEventListener("change", loadGames);
+
+// Load today's games when the page opens
+loadGames();
+
+</script>
+
+    
 </body>
 </html>

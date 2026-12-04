@@ -285,3 +285,103 @@ padding: 15px;
 box-sizing: border-box;
 color:white;
 }
+
+/* LEADERBOARDS PAGE */
+
+.leaderboards-container {
+    margin-left: 220px;
+    padding: 30px;
+    color: white;
+}
+
+.leaderboards-container h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.leaderboard-box {
+    background-color: #303030;
+    padding: 20px;
+    margin-bottom: 30px;
+    border-radius: 10px;
+}
+
+.leaderboard-box h3 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.leaderboard-box table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.leaderboard-box th,
+.leaderboard-box td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #555;
+}
+
+.leaderboard-box th {
+    background-color: #222;
+    color: white;
+}
+
+.leaderboard-box tr:hover {
+    background-color: #454545;
+}
+
+#leaderboardStatus {
+    text-align: center;
+    margin-top: 20px;
+}
+
+
+
+.games-container {
+    margin-left: 220px;
+    padding: 30px;
+    color: white;
+}
+
+.games-container input {
+    padding: 10px;
+    margin: 15px 0;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+#gamesList {
+    background: #303030;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.game-box {
+    background-color: #303030;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    color: white;
+}
+
+.game-team {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    font-size: 18px;
+}
+
+.game-team strong {
+    font-size: 20px;
+}
+
+.game-status {
+    text-align: center;
+    color: #aaa;
+    margin-top: 10px;
+    font-size: 14px;
+}

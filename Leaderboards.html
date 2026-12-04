@@ -16,6 +16,7 @@
         </div>
     </form>
     <h1>NBA Stat Tracker</h1>
+   
     <nav class="navbar">
 <ul>
     <li><a href="index.html">Home</a></li>
@@ -23,7 +24,138 @@
     <li><a href="News.html">News</a></li>
     <li><a href="Games.html">Games</a></li>
 </ul>
-    </nav>
     
+</nav>
+
+<main class="leaderboards-container">
+
+    <h2>NBA Player Leaderboards</h2>
+
+    <section class="leaderboard-box">
+        <h3>Points Per Game</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>PPG</th>
+                </tr>
+            </thead>
+            <tbody id="pointsLeaders"></tbody>
+        </table>
+    </section>
+
+    <section class="leaderboard-box">
+        <h3>Rebounds Per Game</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>RPG</th>
+                </tr>
+            </thead>
+            <tbody id="reboundsLeaders"></tbody>
+        </table>
+    </section>
+
+    <section class="leaderboard-box">
+        <h3>Assists Per Game</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>APG</th>
+                </tr>
+            </thead>
+            <tbody id="assistsLeaders"></tbody>
+        </table>
+    </section>
+
+    <section class="leaderboard-box">
+        <h3>Blocks Per Game</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>BPG</th>
+                </tr>
+            </thead>
+            <tbody id="blocksLeaders"></tbody>
+        </table>
+    </section>
+
+    <p id="leaderboardStatus">Loading NBA statistics...</p>
+
+</main>
+
+<script>
+    const leaderboards = [
+        { stat: "PTS", id: "pointsLeaders" },
+        { stat: "REB", id: "reboundsLeaders" },
+        { stat: "AST", id: "assistsLeaders" },
+        { stat: "BLK", id: "blocksLeaders" }
+    ];
+
+    async function loadLeaderboards() {
+        const status = document.getElementById("leaderboardStatus");
+
+        try {
+            const results = await Promise.all(
+                leaderboards.map(async (board) => {
+                    const response = await fetch(
+                        `http://127.0.0.1:5000/api/leaders?stat=${board.stat}`
+                    );
+
+                    if (!response.ok) {
+                        throw new Error("Could not load " + board.stat);
+                    }
+
+                    return {
+                        board,
+                        players: await response.json()
+                    };
+                })
+            );
+
+            results.forEach(({ board, players }) => {
+                const tbody = document.getElementById(board.id);
+
+                players.forEach((player, index) => {
+                    const row = document.createElement("tr");
+
+                    [
+                        index + 1,
+                        player.PLAYER_NAME,
+                        player.TEAM_ABBREVIATION,
+                        Number(player[board.stat]).toFixed(1)
+                    ].forEach(value => {
+                        const cell = document.createElement("td");
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    });
+
+                    tbody.appendChild(row);
+                });
+            });
+
+            status.textContent = "";
+
+        } catch (error) {
+            status.textContent =
+                "Unable to load NBA statistics. Check that your Python backend is running.";
+            console.error(error);
+        }
+    }
+
+    loadLeaderboards();
+</script>
+
 </body>
 </html>
