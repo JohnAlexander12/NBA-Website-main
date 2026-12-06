@@ -29,11 +29,11 @@
 
     <h2>NBA Games</h2>
 
-    <label for="gameDate">Select a date:</label>
+    <label for="gameDate">Select a date:</label> <!--lets the user select a date -->
 
     <input type="date" id="gameDate">
 
-    <div id="gamesList">
+    <div id="gamesList"> <!--creates the list where each of the games will be displayed -->
         Select a date to view NBA games.
     </div>
 
@@ -45,14 +45,14 @@
 const gameDate = document.getElementById("gameDate");
 const gamesList = document.getElementById("gamesList");
 
-// Set today's date
+// sets the date as the current date before anything is selected
 const today = new Date();
-gameDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+gameDate.value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`; //used to format the date
 
-function loadGames() {
-    const selectedDate = gameDate.value;
+function loadGames() { //loads the games from the nba api
+    const selectedDate = gameDate.value; // uses the date which is chosen by the user
 
-    gamesList.textContent = "Loading games...";
+    gamesList.textContent = "Loading games..."; // loading message
 
     fetch(`http://127.0.0.1:5000/api/games?date=${selectedDate}`)
         .then(response => response.json())
@@ -71,14 +71,14 @@ function loadGames() {
 
             games.forEach(game => {
                 const gameBox = document.createElement("div");
-                gameBox.className = "game-box";
+                gameBox.className = "game-box";//creates a new box for each game
 
                 const homeScore = game.home_score ?? "-";
-                const awayScore = game.away_score ?? "-";
+                const awayScore = game.away_score ?? "-";//displays dashes if the game has not been played yet
 
                 gameBox.innerHTML = `
                     <div class="game-team">
-                        <img src="${game.away_logo}" alt="${game.away_team} logo">
+                        <img src="${game.away_logo}" alt="${game.away_team} logo"> 
                         <span>${game.away_team}</span>
                         <strong>${awayScore}</strong>
                     </div>
@@ -87,7 +87,7 @@ function loadGames() {
                         <img src="${game.home_logo}" alt="${game.home_team} logo">
                         <span>${game.home_team}</span>
                         <strong>${homeScore}</strong>
-                    </div>
+                    </div> 
 
                     <p class="game-status">${game.status}</p>
                 `;
